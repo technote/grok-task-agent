@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-task-agent"
+version = "0.1.0"
+description = "A safety-first research agent CLI built on Grok function calling, with a key-free offline demo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "technote" }]
+keywords = ["grok", "xai", "agent", "function-calling", "tool-use", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+grok-task-agent = "grok_task_agent.cli:main"
+
+[project.urls]
+Repository = "https://github.com/technote/grok-task-agent"
+
+[tool.setuptools]
+packages = ["grok_task_agent"]
+
+[tool.setuptools.package-data]
+grok_task_agent = ["samples/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-ra"
